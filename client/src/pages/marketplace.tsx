@@ -72,14 +72,18 @@ export default function MarketplacePage() {
           </div>
           
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" className="flex-1">
-              <Brain className="w-4 h-4 mr-1" />
-              Use Model
-            </Button>
-            <Button size="sm" className="flex-1" onClick={() => window.location.href = '/contribute'}>
-              <Zap className="w-4 h-4 mr-1" />
-              Train & Earn
-            </Button>
+            <Link href={`/chat?model=${model.id}`}>
+              <Button size="sm" variant="outline" className="flex-1">
+                <Brain className="w-4 h-4 mr-1" />
+                Use Model
+              </Button>
+            </Link>
+            <Link href="/contribute">
+              <Button size="sm" className="flex-1">
+                <Zap className="w-4 h-4 mr-1" />
+                Train & Earn
+              </Button>
+            </Link>
           </div>
         </div>
       </CardContent>

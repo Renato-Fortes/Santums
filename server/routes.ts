@@ -16,6 +16,7 @@ import trainingRoutes from "./routes/training";
 const askRequestSchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
   walletAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, "Invalid Ethereum address"),
+  modelId: z.string().optional(),
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -68,9 +69,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Main chat endpoint
   app.post("/api/ask", async (req, res) => {
     try {
-      const { message, walletAddress } = askRequestSchema.parse(req.body);
+      const { message, walletAddress, modelId } = askRequestSchema.parse(req.body);
       
-      console.log(`Q: ${message}, Wallet: ${walletAddress}`);
+      // Calculate reward amount based on model
+      const rewardAmount = getRewardAmountForModel(modelId);
+      
+      console.log(`Q: ${message}, Wallet: ${walletAddress}, Model: ${modelId || 'gpt-4o'}`);
       
       // Get or create chat session
       let session = await storage.getChatSessionByWallet(walletAddress);
@@ -85,9 +89,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         role: "user"
       });
       
-      // Get AI response (decentralized when possible)
-      const aiResult = await decentralizedAI.getChatResponse(message);
-      const aiResponse = aiResult.content;
+      // Get AI response based on selected model
+      let aiResponse: string;
+      let aiModel: string;
+      
+      if (modelId && modelId !== "gpt-4o") {
+        // Use marketplace model (simulated for now)
+        aiResponse = await getMarketplaceModelResponse(modelId, message);
+        aiModel = getModelName(modelId);
+      } else {
+        // Use decentralized AI or OpenAI fallback
+        const aiResult = await decentralizedAI.getChatResponse(message);
+        aiResponse = aiResult.content;
+        aiModel = aiResult.model;
+      }
       
       // Store AI message
       const aiMessage = await storage.createMessage({
@@ -101,28 +116,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sessionId: session.id,
         messageId: aiMessage.id,
         walletAddress,
-        amount: "1.0",
+        amount: rewardAmount,
         status: "pending"
       });
       
       // Send blockchain reward (async)
-      blockchainService.sendRewardToken(walletAddress, "1")
+      blockchainService.sendRewardToken(walletAddress, rewardAmount)
         .then(async (txHash) => {
           await storage.updateRewardStatus(reward.id, "completed", txHash);
-          console.log(`1 RWD sent to ${walletAddress} (tx hash: ${txHash})`);
+          console.log(`${rewardAmount} RWD sent to ${walletAddress} (tx hash: ${txHash})`);
         })
         .catch(async (error) => {
           await storage.updateRewardStatus(reward.id, "failed");
           console.error("Failed to send reward:", error.message);
         });
       
-      console.log(`A: ${aiResponse}, 1 RWD reward initiated for ${walletAddress}`);
-      console.log(`AI Model: ${aiResult.model} (${aiResult.isDecentralized ? 'Decentralized' : 'Centralized'})`);
+      console.log(`A: ${aiResponse}`);
+      console.log(`Model: ${aiModel}, Reward: ${rewardAmount} RWD`);
       
       res.json({
         response: aiResponse,
         reward: {
-          amount: "1",
+          amount: rewardAmount,
           status: "pending",
           transactionHash: null
         }
@@ -135,6 +150,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     }
   });
+
+  // Helper functions for model handling
+  function getRewardAmountForModel(modelId?: string): string {
+    if (!modelId || modelId === "gpt-4o") return "1";
+    if (modelId === "3") return "3"; // VisionAI Ultra gives more tokens
+    return "2"; // Other marketplace models
+  }
+
+  function getModelName(modelId: string): string {
+    const models: { [key: string]: string } = {
+      "1": "CodeAssist Pro",
+      "2": "TextCraft GPT", 
+      "3": "VisionAI Ultra",
+      "gpt-4o": "GPT-4o"
+    };
+    return models[modelId] || "Unknown Model";
+  }
+
+  async function getMarketplaceModelResponse(modelId: string, message: string): Promise<string> {
+    // Simulate different model responses based on their specialization
+    const models: { [key: string]: (msg: string) => Promise<string> } = {
+      "1": async (msg) => {
+        // CodeAssist Pro - specialized for coding
+        if (msg.toLowerCase().includes('code') || msg.toLowerCase().includes('programming')) {
+          return `Here's a code-focused response to "${msg}". As CodeAssist Pro, I specialize in programming and can help with algorithms, debugging, and best practices. This marketplace model provides enhanced coding assistance compared to general AI models.`;
+        }
+        return `CodeAssist Pro here! While I specialize in coding, I can help with: "${msg}". For programming questions, I offer deeper technical insights and code examples.`;
+      },
+      "2": async (msg) => {
+        // TextCraft GPT - creative writing
+        return `🎨 TextCraft GPT responding to: "${msg}". I specialize in creative writing, storytelling, and content creation. My responses are crafted with enhanced creativity and literary flair, offering unique perspectives that general models might miss.`;
+      },
+      "3": async (msg) => {
+        // VisionAI Ultra - image analysis (high reward)
+        return `👁️ VisionAI Ultra analyzing: "${msg}". I specialize in computer vision and image analysis. While I can't process images in this demo, I provide advanced insights about visual AI, object detection, and image processing techniques. This premium model offers the highest token rewards.`;
+      }
+    };
+
+    const responseFunc = models[modelId];
+    if (responseFunc) {
+      return await responseFunc(message);
+    }
+
+    // Fallback to OpenAI
+    const aiResult = await decentralizedAI.getChatResponse(message);
+    return aiResult.content;
+  }
 
   // Get chat history
   app.get("/api/chat/:walletAddress", async (req, res) => {

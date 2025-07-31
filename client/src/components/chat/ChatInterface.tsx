@@ -26,14 +26,31 @@ interface Reward {
 
 interface ChatInterfaceProps {
   walletAddress: string;
+  selectedModelId?: string | null;
 }
 
-export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
+export default function ChatInterface({ walletAddress, selectedModelId }: ChatInterfaceProps) {
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [currentModel, setCurrentModel] = useState(selectedModelId || "gpt-4o");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // Available AI models
+  const availableModels = [
+    { id: "gpt-4o", name: "GPT-4o (OpenAI)", description: "Latest OpenAI model - most capable", tokens: "1 RWD per question" },
+    { id: "1", name: "CodeAssist Pro", description: "Advanced code generation", tokens: "2 RWD per question" },
+    { id: "2", name: "TextCraft GPT", description: "Creative writing assistant", tokens: "2 RWD per question" },
+    { id: "3", name: "VisionAI Ultra", description: "Image analysis and vision", tokens: "3 RWD per question" }
+  ];
+
+  // Set current model when selectedModelId changes
+  useEffect(() => {
+    if (selectedModelId) {
+      setCurrentModel(selectedModelId);
+    }
+  }, [selectedModelId]);
 
   // Fetch chat history
   const { data: chatData } = useQuery<{messages: Message[], rewards: Reward[]}>({
@@ -46,7 +63,7 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
 
   // Send message mutation
   const sendMessageMutation = useMutation({
-    mutationFn: async (data: { message: string; walletAddress: string }) => {
+    mutationFn: async (data: { message: string; walletAddress: string; modelId?: string }) => {
       const response = await apiRequest("POST", "/api/ask", data);
       return await response.json();
     },
@@ -89,8 +106,22 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
     }
 
     setIsLoading(true);
-    sendMessageMutation.mutate({ message: message.trim(), walletAddress });
+    sendMessageMutation.mutate({ 
+      message: message.trim(), 
+      walletAddress,
+      modelId: currentModel 
+    });
     setMessage("");
+  };
+
+  const getSelectedModel = () => {
+    return availableModels.find(model => model.id === currentModel) || availableModels[0];
+  };
+
+  const getRewardAmount = () => {
+    const model = getSelectedModel();
+    if (model.id === "gpt-4o") return "1";
+    return "2"; // Marketplace models give more tokens
   };
 
   // Auto scroll to bottom
@@ -114,13 +145,45 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
     <Card className="h-[600px] flex flex-col">
       {/* Header */}
       <div className="px-6 py-4 border-b border-border">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-3">
           <h2 className="text-lg font-semibold text-foreground">AI Assistant</h2>
           <div className="flex items-center space-x-2 text-sm text-muted-foreground">
             <MessageSquare size={16} />
             <span>{messages.length} messages</span>
           </div>
         </div>
+        
+        {/* Model Selection */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <Brain className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium">Model:</span>
+            <div className="min-w-[200px]">
+              <select 
+                value={currentModel} 
+                onChange={(e) => setCurrentModel(e.target.value)}
+                className="text-sm bg-background border border-border rounded px-2 py-1"
+              >
+                {availableModels.map((model) => (
+                  <option key={model.id} value={model.id}>
+                    {model.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          
+          <div className="flex items-center space-x-1 text-xs">
+            <Coins className="h-3 w-3 text-yellow-500" />
+            <span className="text-muted-foreground">{getSelectedModel().tokens}</span>
+          </div>
+        </div>
+        
+        {selectedModelId && (
+          <div className="mt-2 p-2 bg-blue-50 dark:bg-blue-950/20 rounded text-xs text-blue-800 dark:text-blue-200">
+            Using {getSelectedModel().name} - {getSelectedModel().description}
+          </div>
+        )}
       </div>
 
       {/* Messages */}
@@ -129,7 +192,17 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
           <div className="text-center py-8">
             <Bot className="mx-auto mb-4 text-muted-foreground" size={48} />
             <h3 className="text-lg font-medium text-foreground mb-2">Welcome to Santums!</h3>
-            <p className="text-muted-foreground">Ask me anything and earn RWD tokens. Built on decentralized infrastructure.</p>
+            <p className="text-muted-foreground mb-3">Ask me anything and earn RWD tokens for each question!</p>
+            <div className="flex justify-center space-x-6 text-sm">
+              <div className="text-center">
+                <div className="font-medium text-primary">GPT-4o</div>
+                <div className="text-muted-foreground">1 RWD/question</div>
+              </div>
+              <div className="text-center">
+                <div className="font-medium text-primary">Marketplace Models</div>
+                <div className="text-muted-foreground">2-3 RWD/question</div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -206,7 +279,7 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
           <Input
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Ask me anything on Santums to earn RWD tokens..."
+            placeholder={`Ask ${getSelectedModel().name} anything...`}
             disabled={isLoading || !walletAddress}
             className="flex-1"
           />
@@ -215,10 +288,35 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
             disabled={isLoading || !message.trim() || !walletAddress}
             className="px-6"
           >
-            <span className="mr-2">Send</span>
-            <Send size={16} />
+            {isLoading ? (
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+            ) : (
+              <>
+                <span className="mr-2">Send</span>
+                <Send size={16} />
+              </>
+            )}
           </Button>
         </form>
+        
+        <div className="flex justify-between items-center mt-2 text-xs">
+          {!walletAddress ? (
+            <p className="text-muted-foreground">
+              Enter your wallet address in the sidebar to start earning tokens
+            </p>
+          ) : (
+            <p className="text-muted-foreground">
+              Each question earns you {getRewardAmount()} RWD token{getRewardAmount() !== "1" ? "s" : ""}
+            </p>
+          )}
+          
+          {walletAddress && (
+            <div className="flex items-center space-x-1 text-green-600">
+              <CheckCircle className="h-3 w-3" />
+              <span>Ready to earn</span>
+            </div>
+          )}
+        </div>
       </div>
     </Card>
   );
