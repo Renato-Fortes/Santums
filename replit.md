@@ -39,6 +39,9 @@ The application follows a modern full-stack architecture with three main tiers:
 ### AI Service Integration
 - **Primary**: Decentralized AI service with local model support (Ollama + Llama2)
 - **Fallback**: OpenAI GPT-4o model for conversational AI
+- **Federated Learning**: Full implementation inspired by Bittensor, Fetch.ai, SingularityNET
+- **Edge Computing**: Device registration and distributed AI training coordination
+- **Privacy-First**: Zero-knowledge proofs and compute-to-data architecture
 - **Implementation**: Hybrid approach - local AI when available, OpenAI as backup
 - **Configuration**: System prompts to encourage engagement and token earning
 - **Decentralization**: Automatic detection of local AI models for edge computing
@@ -77,10 +80,13 @@ The application follows a modern full-stack architecture with three main tiers:
 - **OpenAI API**: GPT-4o model access for AI responses (fallback)
 - **Ethereum RPC**: Blockchain network connectivity (Infura/Alchemy)
 
-### Decentralized Alternatives
+### Decentralized Alternatives & Advanced Features
 - **Local AI**: Ollama + Llama2 for edge AI processing
-- **IPFS**: Decentralized storage for chat data
+- **IPFS**: Decentralized storage for chat data and model files
 - **Edge Computing**: Raspberry Pi clusters for distributed processing
+- **Federated Learning**: Device registration, task coordination, privacy-preserving training
+- **Zero-Knowledge Proofs**: Verify computations without exposing private data
+- **Multi-Agent Systems**: Inspired by Fetch.ai's autonomous agent coordination
 
 ### Environment Variables
 

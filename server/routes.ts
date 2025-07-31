@@ -5,9 +5,11 @@ import { getChatbotResponse } from "./services/openai";
 import { blockchainService } from "./services/blockchain";
 import { decentralizedAI } from "./services/decentralized-ai";
 import { ipfsStorage } from "./services/ipfs";
+import { federatedLearningService } from "./services/federated-learning";
 import { insertChatSessionSchema, insertMessageSchema, insertRewardSchema } from "@shared/schema";
 import { z } from "zod";
 import marketplaceRoutes from "./routes/marketplace";
+import federatedRoutes from "./routes/federated";
 
 const askRequestSchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
@@ -19,11 +21,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register marketplace routes
   app.use("/api", marketplaceRoutes);
   
+  // Register federated learning routes
+  app.use("/api/federated", federatedRoutes);
+  
   // Health check endpoint with decentralization status
-  app.get("/api/health", (req, res) => {
+  app.get("/api/health", async (req, res) => {
     const aiStatus = decentralizedAI.getServiceStatus();
     const blockchainConfigured = blockchainService.isBlockchainConfigured();
     const ipfsConfigured = ipfsStorage.isDecentralizedStorageAvailable();
+    const federatedStats = await federatedLearningService.getNetworkStats();
     
     res.json({ 
       status: "ok", 
@@ -32,8 +38,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ai: aiStatus,
         blockchain: blockchainConfigured,
         storage: ipfsConfigured,
+        federatedLearning: 'enabled',
         level: calculateDecentralizationLevel(aiStatus, blockchainConfigured, ipfsConfigured)
-      }
+      },
+      networkStats: federatedStats
     });
   });
 
