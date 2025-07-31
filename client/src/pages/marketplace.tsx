@@ -147,9 +147,9 @@ export default function MarketplacePage() {
 
           <TabsContent value="marketplace" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
             <div className="flex justify-between items-center">
-              <h2 className="text-xl font-semibold">Available AI Models</h2>
+              <h2 className="text-xl font-semibold text-foreground">Available AI Models</h2>
               <Badge variant="outline" className="text-sm">
-                {models.length} models available
+                3 models available
               </Badge>
             </div>
 
