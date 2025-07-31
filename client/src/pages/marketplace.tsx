@@ -145,7 +145,7 @@ export default function MarketplacePage() {
             <TabsTrigger value="rewards" className="data-[state=active]:gradient-bg data-[state=active]:text-white">My Rewards</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="marketplace" className="space-y-6">
+          <TabsContent value="marketplace" className="space-y-6 mt-6">
             <div className="flex justify-between items-center">
               <h2 className="text-xl font-semibold">Available AI Models</h2>
               <Badge variant="outline" className="text-sm">
