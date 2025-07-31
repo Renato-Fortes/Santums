@@ -2,7 +2,7 @@
 
 ## Overview
 
-Santums is a decentralized AI chatbot application that rewards users with ERC-20 tokens (RWD) for each interaction. Built to run on edge infrastructure and decentralized storage networks, moving away from traditional big tech data centers. The system combines AI-powered conversations with blockchain-based token rewards, creating an incentivized chat experience where users earn cryptocurrency tokens for asking questions.
+Santums is a decentralized AI marketplace where users can upload, train, and improve AI models/agents, earning tokens for contributions. Built to run on edge infrastructure and decentralized storage networks, moving away from traditional big tech data centers. The platform enables users to share AI models, contribute training data, and earn cryptocurrency tokens for meaningful contributions to the AI ecosystem - not just simple Q&A interactions.
 
 ## User Preferences
 

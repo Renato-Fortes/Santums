@@ -1,0 +1,307 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Upload, Brain, Star, Download, Coins, Database, Zap } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import Navbar from "@/components/navigation/Navbar";
+import type { AiModel, TrainingContribution } from "@shared/schema";
+
+export default function MarketplacePage() {
+  const [walletAddress, setWalletAddress] = useState("");
+  const { toast } = useToast();
+
+  // Fetch AI models from marketplace
+  const { data: models = [], isLoading: modelsLoading } = useQuery<AiModel[]>({
+    queryKey: ["/api/models"],
+    enabled: false, // Will be enabled when backend is ready
+  });
+
+  // Fetch user's contributions
+  const { data: contributions = [], isLoading: contributionsLoading } = useQuery<TrainingContribution[]>({
+    queryKey: ["/api/contributions", walletAddress],
+    enabled: !!walletAddress,
+  });
+
+  const handleWalletConnect = () => {
+    if (!walletAddress) {
+      toast({
+        title: "Wallet Required",
+        description: "Please enter your wallet address to participate in the marketplace",
+        variant: "destructive",
+      });
+      return;
+    }
+    toast({
+      title: "Wallet Connected",
+      description: `Connected to ${walletAddress.slice(0, 8)}...${walletAddress.slice(-6)}`,
+    });
+  };
+
+  const ModelCard = ({ model }: { model: any }) => (
+    <Card className="hover:shadow-lg transition-shadow">
+      <CardHeader>
+        <div className="flex justify-between items-start">
+          <div>
+            <CardTitle className="text-lg">{model.name}</CardTitle>
+            <p className="text-sm text-muted-foreground">{model.description}</p>
+          </div>
+          <Badge variant="secondary">{model.category}</Badge>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between text-sm">
+            <span className="flex items-center gap-1">
+              <Download className="w-4 h-4" />
+              {model.downloadCount} downloads
+            </span>
+            <span className="flex items-center gap-1">
+              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              {model.rating}/5
+            </span>
+          </div>
+          
+          <div className="text-xs text-muted-foreground">
+            Created by {model.creatorAddress?.slice(0, 8)}...{model.creatorAddress?.slice(-6)}
+          </div>
+          
+          <div className="flex gap-2">
+            <Button size="sm" variant="outline" className="flex-1">
+              <Brain className="w-4 h-4 mr-1" />
+              Use Model
+            </Button>
+            <Button size="sm" className="flex-1">
+              <Zap className="w-4 h-4 mr-1" />
+              Train & Earn
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <div className="container mx-auto p-6">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-foreground mb-2">
+            Santums AI Marketplace
+          </h1>
+          <p className="text-muted-foreground">
+            Upload, train, and improve AI models. Earn tokens for every contribution.
+          </p>
+        </div>
+
+        {/* Wallet Connection */}
+        <Card className="mb-6">
+          <CardContent className="p-4">
+            <div className="flex gap-3 items-center">
+              <Input
+                placeholder="Enter your wallet address (0x...)"
+                value={walletAddress}
+                onChange={(e) => setWalletAddress(e.target.value)}
+                className="flex-1"
+              />
+              <Button onClick={handleWalletConnect}>
+                Connect Wallet
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Main Content */}
+        <Tabs defaultValue="marketplace" className="w-full">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
+            <TabsTrigger value="upload">Upload Model</TabsTrigger>
+            <TabsTrigger value="train">Training Hub</TabsTrigger>
+            <TabsTrigger value="rewards">My Rewards</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="marketplace" className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl font-semibold">Available AI Models</h2>
+              <Badge variant="outline" className="text-sm">
+                {models.length} models available
+              </Badge>
+            </div>
+
+            {/* Demo Models */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  name: "CodeAssist Pro",
+                  description: "Advanced code generation and debugging model",
+                  category: "Code",
+                  downloadCount: 1250,
+                  rating: 4.8,
+                  creatorAddress: "0x742d35Cc6634C0532925a3b8D404fAdB6bB74F5C"
+                },
+                {
+                  name: "TextCraft GPT",
+                  description: "Fine-tuned text generation for creative writing",
+                  category: "Text",
+                  downloadCount: 890,
+                  rating: 4.6,
+                  creatorAddress: "0x9876543210abcdef1234567890abcdef12345678"
+                },
+                {
+                  name: "DataMiner AI",
+                  description: "Specialized model for data analysis and insights",
+                  category: "Analysis",
+                  downloadCount: 654,
+                  rating: 4.9,
+                  creatorAddress: "0xabcdef1234567890abcdef1234567890abcdef12"
+                }
+              ].map((model, index) => (
+                <ModelCard key={index} model={model} />
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="upload" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Upload className="w-5 h-5" />
+                  Upload New AI Model
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Share your AI model with the community and earn 50 RWD tokens
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center">
+                  <Database className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+                  <p className="text-muted-foreground mb-2">
+                    Drag and drop your model files here
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Supports .pkl, .pt, .safetensors, .onnx files
+                  </p>
+                  <Button variant="outline" className="mt-4">
+                    Browse Files
+                  </Button>
+                </div>
+                
+                <div className="space-y-3">
+                  <Input placeholder="Model name" />
+                  <Input placeholder="Description" />
+                  <Input placeholder="Category (text, image, code, etc.)" />
+                </div>
+                
+                <Button className="w-full" disabled={!walletAddress}>
+                  <Coins className="w-4 h-4 mr-2" />
+                  Upload & Earn 50 RWD
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="train" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Brain className="w-5 h-5" />
+                  Training Opportunities
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Contribute training data and improvements to earn tokens
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {[
+                    {
+                      model: "CodeAssist Pro",
+                      task: "Code debugging examples needed",
+                      reward: "25 RWD per contribution",
+                      status: "Active"
+                    },
+                    {
+                      model: "TextCraft GPT",
+                      task: "Creative writing samples",
+                      reward: "15 RWD per contribution",
+                      status: "Active"
+                    }
+                  ].map((opportunity, index) => (
+                    <div key={index} className="border rounded-lg p-4 space-y-2">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h4 className="font-medium">{opportunity.model}</h4>
+                          <p className="text-sm text-muted-foreground">{opportunity.task}</p>
+                        </div>
+                        <Badge variant="secondary">{opportunity.status}</Badge>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium text-secondary">
+                          {opportunity.reward}
+                        </span>
+                        <Button size="sm">Contribute</Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="rewards" className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Total Earned</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-secondary">0 RWD</div>
+                  <p className="text-sm text-muted-foreground">Lifetime earnings</p>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Models Uploaded</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">0</div>
+                  <p className="text-sm text-muted-foreground">AI models shared</p>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Contributions</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">0</div>
+                  <p className="text-sm text-muted-foreground">Training contributions</p>
+                </CardContent>
+              </Card>
+            </div>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center py-8 text-muted-foreground">
+                  {walletAddress 
+                    ? "No activity yet. Start by uploading a model or contributing to training!"
+                    : "Connect your wallet to see your activity history"
+                  }
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}

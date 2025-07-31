@@ -23,13 +23,29 @@ Santums is a decentralized AI chatbot that rewards users with blockchain tokens 
 
 ## Features
 
-- 🤖 AI chatbot powered by OpenAI GPT-4o
-- 🪙 ERC-20 token rewards (1 RWD per question)
-- 💰 Real-time token balance tracking
-- 📱 Modern, responsive chat interface
-- 🔗 Ethereum blockchain integration
-- 📊 Transaction history and status tracking
-- 🌐 Testnet support (Goerli)
+### 🤖 AI Marketplace
+- **Upload AI Models**: Share local models, agents, and fine-tuned versions
+- **Browse Models**: Discover community-contributed AI models  
+- **Model Categories**: Text generation, image analysis, code assistance
+- **Version Control**: Track improvements and updates
+
+### 🎯 Training Contributions
+- **Contribute Training Data**: Upload datasets to improve models
+- **Provide Feedback**: Rate and review model performance
+- **Optimization Rewards**: Earn tokens for model improvements
+- **Quality Scoring**: Community-driven assessment system
+
+### 🔗 Decentralized Infrastructure
+- **IPFS Storage**: Model files stored on decentralized network
+- **Local AI Support**: Run models locally with Ollama + Llama2
+- **Edge Computing**: Deploy on Raspberry Pi clusters
+- **Blockchain Rewards**: ERC-20 tokens for all contributions
+
+### 💰 Token Economics
+- **Upload Rewards**: 50 RWD for new model uploads
+- **Training Rewards**: 10-25 RWD for quality contributions  
+- **Usage Fees**: Model creators earn from community usage
+- **Rating Rewards**: 5 RWD for helpful reviews
 
 ## Tech Stack
 
