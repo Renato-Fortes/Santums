@@ -10,6 +10,8 @@ import { insertChatSessionSchema, insertMessageSchema, insertRewardSchema } from
 import { z } from "zod";
 import marketplaceRoutes from "./routes/marketplace";
 import federatedRoutes from "./routes/federated";
+import modelsRoutes from "./routes/models";
+import trainingRoutes from "./routes/training";
 
 const askRequestSchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
@@ -23,6 +25,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Register federated learning routes
   app.use("/api/federated", federatedRoutes);
+  
+  // Register models routes
+  app.use("/api/models", modelsRoutes);
+  
+  // Register training routes
+  app.use("/api/training", trainingRoutes);
   
   // Health check endpoint with decentralization status
   app.get("/api/health", async (req, res) => {

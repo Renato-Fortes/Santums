@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -75,7 +76,7 @@ export default function MarketplacePage() {
               <Brain className="w-4 h-4 mr-1" />
               Use Model
             </Button>
-            <Button size="sm" className="flex-1">
+            <Button size="sm" className="flex-1" onClick={() => window.location.href = '/contribute'}>
               <Zap className="w-4 h-4 mr-1" />
               Train & Earn
             </Button>
@@ -197,10 +198,12 @@ export default function MarketplacePage() {
                   <Input placeholder="Category (text, image, code, etc.)" />
                 </div>
                 
-                <Button className="w-full" disabled={!walletAddress}>
-                  <Coins className="w-4 h-4 mr-2" />
-                  Upload & Earn 50 RWD
-                </Button>
+                <Link href="/upload-model">
+                  <Button className="w-full" disabled={!walletAddress}>
+                    <Coins className="w-4 h-4 mr-2" />
+                    Upload & Earn 50 RWD
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           </TabsContent>
@@ -244,7 +247,9 @@ export default function MarketplacePage() {
                         <span className="text-sm font-medium text-secondary">
                           {opportunity.reward}
                         </span>
-                        <Button size="sm">Contribute</Button>
+                        <Link href="/contribute">
+                          <Button size="sm">Contribute</Button>
+                        </Link>
                       </div>
                     </div>
                   ))}

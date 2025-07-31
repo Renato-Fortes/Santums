@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 import ChatPage from "@/pages/chat";
 import MarketplacePage from "@/pages/marketplace";
 import FederatedDemo from "@/pages/federated-demo";
+import UploadModelPage from "@/pages/upload-model";
+import ContributeTrainingPage from "@/pages/contribute-training";
 
 function Router() {
   return (
@@ -14,6 +16,8 @@ function Router() {
       <Route path="/" component={MarketplacePage} />
       <Route path="/chat" component={ChatPage} />
       <Route path="/federated" component={FederatedDemo} />
+      <Route path="/upload-model" component={UploadModelPage} />
+      <Route path="/contribute" component={ContributeTrainingPage} />
       <Route component={NotFound} />
     </Switch>
   );
