@@ -127,3 +127,42 @@
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
+/* Modern geometric background patterns */
+.geometric-bg {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(72, 111, 196, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 205, 86, 0.08) 0%, transparent 50%);
+}
+
+.floating-elements::before,
+.floating-elements::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-elements::before {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(45deg, hsl(245 60% 55%), hsl(50 90% 65%));
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.floating-elements::after {
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, hsl(210 100% 70%), hsl(245 60% 55%));
+  top: 60%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}

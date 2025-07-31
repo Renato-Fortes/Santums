@@ -93,40 +93,50 @@ export default function MarketplacePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <div className="container mx-auto p-6">
-        {/* Header */}
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-foreground mb-2">
-            Santums AI Marketplace
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            Upload, train, and improve AI models. Earn tokens for every contribution.
-          </p>
-          <div className="mt-4 flex justify-center">
-            <Badge variant="outline" className="text-sm border-primary/30 text-primary">
-              🚀 Next-Generation Decentralized AI
-            </Badge>
-          </div>
-        </div>
-
-        {/* Wallet Connection */}
-        <Card className="mb-6 cyber-border">
-          <CardContent className="p-4">
-            <div className="flex gap-3 items-center">
-              <Input
-                placeholder="Enter your wallet address (0x...)"
-                value={walletAddress}
-                onChange={(e) => setWalletAddress(e.target.value)}
-                className="flex-1 border-primary/20 focus:border-primary transition-colors"
-              />
-              <Button onClick={handleWalletConnect} className="gradient-bg border-0 text-white hover:opacity-90 transition-all">
-                Connect Wallet
-              </Button>
+      {/* Hero Section with Background */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-transparent"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(72,111,196,0.1),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(255,205,86,0.08),transparent_50%)]"></div>
+        
+        <div className="relative container mx-auto p-6">
+          {/* Header */}
+          <div className="mb-8 text-center py-12">
+            <h1 className="text-4xl font-bold text-foreground mb-2">
+              Santums AI Marketplace
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Upload, train, and improve AI models. Earn tokens for every contribution.
+            </p>
+            <div className="mt-4 flex justify-center">
+              <Badge variant="outline" className="text-sm border-primary/30 text-primary bg-background/50 backdrop-blur-sm">
+                🚀 Next-Generation Decentralized AI
+              </Badge>
             </div>
-          </CardContent>
-        </Card>
+          </div>
 
-        {/* Main Content */}
+          {/* Wallet Connection */}
+          <Card className="mb-6 cyber-border bg-background/80 backdrop-blur-sm">
+            <CardContent className="p-4">
+              <div className="flex gap-3 items-center">
+                <Input
+                  placeholder="Enter your wallet address (0x...)"
+                  value={walletAddress}
+                  onChange={(e) => setWalletAddress(e.target.value)}
+                  className="flex-1 border-primary/20 focus:border-primary transition-colors bg-background/90"
+                />
+                <Button onClick={handleWalletConnect} className="gradient-bg border-0 text-white hover:opacity-90 transition-all">
+                  Connect Wallet
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="container mx-auto px-6 pb-6">
+
         <Tabs defaultValue="marketplace" className="w-full">
           <TabsList className="grid w-full grid-cols-4 glass-effect border-primary/20">
             <TabsTrigger value="marketplace" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Marketplace</TabsTrigger>
