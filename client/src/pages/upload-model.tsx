@@ -247,6 +247,15 @@ export default function UploadModelPage() {
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
               onDrop={handleDrop}
+              onClick={() => {
+                if (!form.file) {
+                  const fileInput = document.getElementById('model-file') as HTMLInputElement;
+                  if (fileInput) {
+                    fileInput.click();
+                  }
+                }
+              }}
+              style={{ cursor: form.file ? 'default' : 'pointer' }}
             >
               {form.file ? (
                 <div className="space-y-4">
@@ -284,7 +293,12 @@ export default function UploadModelPage() {
                   <Button
                     type="button"
                     variant="outline"
-                    onClick={() => document.getElementById('model-file')?.click()}
+                    onClick={() => {
+                      const fileInput = document.getElementById('model-file') as HTMLInputElement;
+                      if (fileInput) {
+                        fileInput.click();
+                      }
+                    }}
                   >
                     <Upload className="h-4 w-4 mr-2" />
                     Browse Files

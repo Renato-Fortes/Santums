@@ -305,7 +305,17 @@ export default function ContributeTrainingPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="border-2 border-dashed rounded-lg p-8 text-center border-muted-foreground/25 hover:border-muted-foreground/50 transition-colors">
+                <div 
+                  className="border-2 border-dashed rounded-lg p-8 text-center border-muted-foreground/25 hover:border-muted-foreground/50 transition-colors cursor-pointer"
+                  onClick={() => {
+                    if (!form.dataFile) {
+                      const fileInput = document.getElementById('data-file') as HTMLInputElement;
+                      if (fileInput) {
+                        fileInput.click();
+                      }
+                    }
+                  }}
+                >
                   {form.dataFile ? (
                     <div className="space-y-4">
                       <CheckCircle className="h-12 w-12 text-green-600 mx-auto" />
@@ -342,7 +352,12 @@ export default function ContributeTrainingPage() {
                       <Button
                         type="button"
                         variant="outline"
-                        onClick={() => document.getElementById('data-file')?.click()}
+                        onClick={() => {
+                          const fileInput = document.getElementById('data-file') as HTMLInputElement;
+                          if (fileInput) {
+                            fileInput.click();
+                          }
+                        }}
                       >
                         <Upload className="h-4 w-4 mr-2" />
                         Browse Files
