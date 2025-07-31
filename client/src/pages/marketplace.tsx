@@ -145,7 +145,7 @@ export default function MarketplacePage() {
             <TabsTrigger value="rewards" className="data-[state=active]:gradient-bg data-[state=active]:text-white">My Rewards</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="marketplace" className="space-y-6 mt-6">
+          <TabsContent value="marketplace" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-xl font-semibold">Available AI Models</h2>
               <Badge variant="outline" className="text-sm">
@@ -186,7 +186,7 @@ export default function MarketplacePage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="upload" className="space-y-6">
+          <TabsContent value="upload" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -227,7 +227,7 @@ export default function MarketplacePage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="train" className="space-y-6">
+          <TabsContent value="train" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -277,7 +277,7 @@ export default function MarketplacePage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="rewards" className="space-y-6">
+          <TabsContent value="rewards" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card>
                 <CardHeader>
