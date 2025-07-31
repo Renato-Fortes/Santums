@@ -9,6 +9,7 @@ export default function Navbar() {
   const navItems = [
     { path: "/", label: "Marketplace", icon: Store },
     { path: "/chat", label: "AI Chat", icon: MessageCircle },
+    { path: "/federated", label: "Federated Learning", icon: Shield },
   ];
 
   return (

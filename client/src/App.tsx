@@ -6,12 +6,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import ChatPage from "@/pages/chat";
 import MarketplacePage from "@/pages/marketplace";
+import FederatedDemo from "@/pages/federated-demo";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={MarketplacePage} />
       <Route path="/chat" component={ChatPage} />
+      <Route path="/federated" component={FederatedDemo} />
       <Route component={NotFound} />
     </Switch>
   );
