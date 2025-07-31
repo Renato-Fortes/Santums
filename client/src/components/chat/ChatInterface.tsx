@@ -142,13 +142,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
   };
 
   return (
-    <Card className="h-[600px] flex flex-col cyber-border glow-effect">
+    <Card className="h-[600px] flex flex-col cyber-border">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-border holographic-bg">
+      <div className="px-6 py-4 border-b border-border">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-semibold text-foreground neon-text">AI Assistant</h2>
+          <h2 className="text-lg font-semibold text-foreground">AI Assistant</h2>
           <div className="flex items-center space-x-2 text-sm text-primary">
-            <MessageSquare size={16} className="pulse-animation" />
+            <MessageSquare size={16} />
             <span>{messages.length} messages</span>
           </div>
         </div>
@@ -156,13 +156,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
         {/* Model Selection */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <Brain className="h-4 w-4 text-primary pulse-animation" />
+            <Brain className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium">Model:</span>
             <div className="min-w-[200px]">
               <select 
                 value={currentModel} 
                 onChange={(e) => setCurrentModel(e.target.value)}
-                className="text-sm bg-background border border-primary/30 rounded px-2 py-1 glow-effect hover:border-primary transition-all"
+                className="text-sm bg-background border border-primary/20 rounded px-2 py-1 hover:border-primary transition-all"
               >
                 {availableModels.map((model) => (
                   <option key={model.id} value={model.id}>
@@ -174,13 +174,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
           </div>
           
           <div className="flex items-center space-x-1 text-xs">
-            <Coins className="h-3 w-3 text-accent pulse-animation" />
-            <span className="text-primary font-semibold">{getSelectedModel().tokens}</span>
+            <Coins className="h-3 w-3 text-accent" />
+            <span className="text-primary font-medium">{getSelectedModel().tokens}</span>
           </div>
         </div>
         
         {selectedModelId && (
-          <div className="mt-2 p-2 bg-primary/10 border border-primary/20 rounded text-xs text-primary glow-effect">
+          <div className="mt-2 p-2 bg-primary/10 border border-primary/20 rounded text-xs text-primary">
             Using {getSelectedModel().name} - {getSelectedModel().description}
           </div>
         )}
@@ -213,7 +213,7 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
           return (
             <div key={msg.id} className={`flex items-start space-x-3 ${isAi ? "" : "justify-end"}`}>
               {isAi && (
-                <div className="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 glow-effect">
+                <div className="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0">
                   <Bot className="text-white" size={12} />
                 </div>
               )}
@@ -221,8 +221,8 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
               <div className={`flex-1 max-w-lg ${isAi ? "" : "text-right"}`}>
                 <div className={`p-4 rounded-lg ${
                   isAi 
-                    ? "bg-muted glass-effect border border-primary/10" 
-                    : "gradient-bg text-white ml-auto glow-effect"
+                    ? "bg-muted border border-primary/5" 
+                    : "gradient-bg text-white ml-auto"
                 }`}>
                   <p className="whitespace-pre-wrap">{msg.content}</p>
                 </div>

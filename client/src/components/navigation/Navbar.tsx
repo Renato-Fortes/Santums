@@ -18,11 +18,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo and Brand */}
           <div className="flex items-center space-x-3 group">
-            <div className="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center glow-effect transition-all group-hover:scale-110">
+            <div className="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center transition-all group-hover:scale-105">
               <Shield className="text-white" size={16} />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-foreground neon-text">Santums</h1>
+              <h1 className="text-lg font-bold text-foreground">Santums</h1>
               <p className="text-xs text-muted-foreground">Decentralized AI Marketplace</p>
             </div>
           </div>
@@ -50,15 +50,15 @@ export default function Navbar() {
             })}
 
             {/* Decentralization Status */}
-            <Badge variant="outline" className="flex items-center gap-1 border-accent/50 text-accent pulse-animation">
-              <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
+            <Badge variant="outline" className="flex items-center gap-1 border-primary/30 text-primary">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
               Partially Decentralized
             </Badge>
 
             {/* Token Balance */}
-            <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20 glow-effect">
-              <Coins className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">0 RWD</span>
+            <div className="flex items-center gap-2 px-3 py-1 bg-accent/10 rounded-full border border-accent/30">
+              <Coins className="w-4 h-4 text-accent" />
+              <span className="text-sm font-medium text-accent">0 RWD</span>
             </div>
           </div>
         </div>

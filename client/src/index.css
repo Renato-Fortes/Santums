@@ -13,11 +13,11 @@
   --card-foreground: hsl(20, 14.3%, 4.1%);
   --border: hsl(20, 5.9%, 90%);
   --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(262, 83%, 58%);
+  --primary: hsl(245, 60%, 55%);
   --primary-foreground: hsl(210, 20%, 98%);
-  --secondary: hsl(235, 100%, 95%);
+  --secondary: hsl(220, 15%, 92%);
   --secondary-foreground: hsl(224, 71%, 4%);
-  --accent: hsl(235, 100%, 75%);
+  --accent: hsl(50, 90%, 65%);
   --accent-foreground: hsl(224, 71%, 4%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
@@ -36,11 +36,11 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(263, 70%, 50%);
+  --primary: hsl(245, 60%, 55%);
   --primary-foreground: hsl(210, 20%, 98%);
   --secondary: hsl(215, 28%, 17%);
   --secondary-foreground: hsl(210, 20%, 98%);
-  --accent: hsl(235, 100%, 75%);
+  --accent: hsl(50, 90%, 65%);
   --accent-foreground: hsl(224, 71%, 4%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
@@ -58,65 +58,68 @@
   }
 }
 
-/* Futuristic UI Elements */
+/* Subtle Modern UI Elements */
 .glow-effect {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 0 10px rgba(72, 111, 196, 0.15);
   transition: box-shadow 0.3s ease;
 }
 
 .glow-effect:hover {
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 15px rgba(72, 111, 196, 0.25);
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, hsl(263 70% 50%) 0%, hsl(235 100% 75%) 100%);
+  background: linear-gradient(135deg, hsl(245 60% 55%) 0%, hsl(210 100% 70%) 100%);
 }
 
 .glass-effect {
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dark .glass-effect {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .cyber-border {
   position: relative;
-  border: 2px solid transparent;
-  background: linear-gradient(hsl(var(--card)) 0%, hsl(var(--card)) 100%) padding-box,
-              linear-gradient(135deg, hsl(263 70% 50%) 0%, hsl(235 100% 75%) 100%) border-box;
-  border-radius: 0.75rem;
+  border: 1px solid rgba(72, 111, 196, 0.3);
+  border-radius: 0.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.cyber-border:hover {
+  border-color: rgba(72, 111, 196, 0.5);
 }
 
 .pulse-animation {
-  animation: pulse-glow 2s ease-in-out infinite alternate;
+  animation: pulse-glow 3s ease-in-out infinite alternate;
 }
 
 @keyframes pulse-glow {
   from {
-    box-shadow: 0 0 5px rgba(139, 92, 246, 0.2);
+    box-shadow: 0 0 3px rgba(72, 111, 196, 0.2);
   }
   to {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    box-shadow: 0 0 8px rgba(72, 111, 196, 0.4);
   }
 }
 
 .neon-text {
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+  text-shadow: 0 0 5px rgba(72, 111, 196, 0.3);
 }
 
 .holographic-bg {
   background: linear-gradient(45deg, 
-    rgba(139, 92, 246, 0.1) 0%, 
-    rgba(59, 130, 246, 0.1) 25%, 
-    rgba(147, 51, 234, 0.1) 50%, 
-    rgba(59, 130, 246, 0.1) 75%, 
-    rgba(139, 92, 246, 0.1) 100%);
-  background-size: 400% 400%;
-  animation: holographic 3s ease infinite;
+    rgba(72, 111, 196, 0.05) 0%, 
+    rgba(59, 130, 246, 0.05) 25%, 
+    rgba(255, 205, 86, 0.05) 50%, 
+    rgba(59, 130, 246, 0.05) 75%, 
+    rgba(72, 111, 196, 0.05) 100%);
+  background-size: 300% 300%;
+  animation: holographic 4s ease infinite;
 }
 
 @keyframes holographic {

@@ -44,14 +44,14 @@ export default function MarketplacePage() {
   };
 
   const ModelCard = ({ model }: { model: any }) => (
-    <Card className="hover:shadow-lg transition-all hover:scale-105 cyber-border glow-effect group">
-      <CardHeader className="holographic-bg">
+    <Card className="hover:shadow-lg transition-all hover:scale-102 cyber-border group">
+      <CardHeader>
         <div className="flex justify-between items-start">
           <div>
             <CardTitle className="text-lg group-hover:text-primary transition-colors">{model.name}</CardTitle>
             <p className="text-sm text-muted-foreground">{model.description}</p>
           </div>
-          <Badge variant="secondary" className="border-primary/50 text-primary">{model.category}</Badge>
+          <Badge variant="secondary" className="border-primary/30 text-primary">{model.category}</Badge>
         </div>
       </CardHeader>
       <CardContent>
@@ -59,7 +59,7 @@ export default function MarketplacePage() {
           <div className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-1">
               <Download className="w-4 h-4 text-primary" />
-              <span className="text-primary font-semibold">{model.downloadCount}</span> downloads
+              <span className="text-primary font-medium">{model.downloadCount}</span> downloads
             </span>
             <span className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-accent text-accent" />
@@ -73,7 +73,7 @@ export default function MarketplacePage() {
           
           <div className="flex gap-2">
             <Link href={`/chat?model=${model.id}`}>
-              <Button size="sm" variant="outline" className="flex-1 border-primary/50 hover:bg-primary/10 hover:text-primary transition-all glow-effect">
+              <Button size="sm" variant="outline" className="flex-1 border-primary/30 hover:bg-primary/10 hover:text-primary transition-all">
                 <Brain className="w-4 h-4 mr-1" />
                 Use Model
               </Button>
@@ -96,28 +96,28 @@ export default function MarketplacePage() {
       <div className="container mx-auto p-6">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-foreground mb-2 neon-text">
+          <h1 className="text-4xl font-bold text-foreground mb-2">
             Santums AI Marketplace
           </h1>
           <p className="text-muted-foreground text-lg">
             Upload, train, and improve AI models. Earn tokens for every contribution.
           </p>
           <div className="mt-4 flex justify-center">
-            <Badge variant="outline" className="text-sm border-accent/50 text-accent pulse-animation">
+            <Badge variant="outline" className="text-sm border-primary/30 text-primary">
               🚀 Next-Generation Decentralized AI
             </Badge>
           </div>
         </div>
 
         {/* Wallet Connection */}
-        <Card className="mb-6 cyber-border glow-effect">
-          <CardContent className="p-4 holographic-bg">
+        <Card className="mb-6 cyber-border">
+          <CardContent className="p-4">
             <div className="flex gap-3 items-center">
               <Input
                 placeholder="Enter your wallet address (0x...)"
                 value={walletAddress}
                 onChange={(e) => setWalletAddress(e.target.value)}
-                className="flex-1 border-primary/30 focus:border-primary glow-effect"
+                className="flex-1 border-primary/20 focus:border-primary transition-colors"
               />
               <Button onClick={handleWalletConnect} className="gradient-bg border-0 text-white hover:opacity-90 transition-all">
                 Connect Wallet
