@@ -1,0 +1,74 @@
+**Project:** AI Chatbot with Token Reward System (MVP)
+
+**Description:** Develop a basic web application that allows a user to chat with an AI agent and rewards the user with blockchain tokens for each interaction. The project should include:
+- A simple **front-end** web interface for the chat.
+- A **back-end** server to handle AI responses, reward logic, and blockchain interactions.
+- A **blockchain smart contract** for an ERC-20 reward token (on a testnet), and integration of token transfers as rewards.
+- **Logging** of interactions and rewards.
+
+**Requirements:**
+
+1. **AI Model Integration (Back-End):**  
+   - Use a pre-trained language model to generate chatbot responses (for example, call the OpenAI API for GPT-4 or a similar model). The user will input a question, and the back-end should fetch a response from the AI model. No machine learning training is required – use an existing API or library.
+   - Keep it simple: for instance, have an endpoint like `/ask` that the front-end can POST a question to, and the back-end will respond with the AI’s answer.
+
+2. **Token Smart Contract (Blockchain):**  
+   - Create a basic ERC-20 token smart contract named "RewardToken" (symbol "RWD") using Solidity. This token will be used to reward users. 
+   - The contract can be very simple (use OpenZeppelin library for ERC20 standard). Mint an initial supply to the contract deployer (which will be the back-end’s wallet) or include a `mint` function restricted to the owner.
+   - Assume the contract is deployed to an Ethereum test network (e.g. Goerli). Provide the contract address and ABI to the back-end for interaction. (If needed, you can write a script or use Hardhat/Truffle to deploy it, but simply providing the contract code and assuming deployment is fine for this MVP.)
+
+3. **Back-End Logic:**  
+   - Implement a server (Node.js with Express **or** Python with Flask/FastAPI – choose one) that serves the following:
+     - An API route (e.g., `POST /ask`) that accepts a user question, calls the AI model API to get a response, and then returns the AI’s answer to the front-end.
+     - After getting the AI response, the back-end should also trigger the **reward**: transfer a certain number of RWD tokens (e.g., 1 token) to the user’s blockchain address.
+     - To do this, integrate with the deployed ERC-20 contract on the testnet:
+       - Use a Web3 library (ethers.js or web3.py, depending on language) to load the token contract at its address with the contract ABI.
+       - Use the deployer’s private key (stored securely, e.g., in an environment variable or config) to sign a transaction calling `transfer(user_address, 1)` (transferring 1 token to the user).
+       - (If needed, also handle giving the user some testnet ETH for gas, or assume the deployer account has ETH for transaction fees.)
+     - The user’s address can be provided in the API request or assume a known test address during development. (We can update the front-end to let the user input their address.)
+     - Include basic error handling for the external calls (AI API or blockchain) and log any errors.
+
+   - **Reward Logic:** For MVP, award **1 RWD token per question** the user asks. There is no complex evaluation – every valid interaction gets a reward. Ensure the transfer transaction is executed after the AI responds (it can be done in parallel or sequentially, but must happen for each question).
+
+   - **Logging:** The back-end should log interactions and rewards. This can be simple:
+     - Print to console or append to a log file each time a question is asked and answered, and when a token transfer is executed. For example: “Q: ___, A: ___, 1 RWD sent to 0xABC... (tx hash XYZ)”.
+     - This is for development/debugging purposes.
+
+4. **Front-End (Web UI):**  
+   - Create a minimal web page for user interaction. It should:
+     - Allow the user to enter a question (an input box) and a submit button to send it.
+     - Display the conversation: the user’s question and the AI’s answer. This can be appended to a chat log on the page.
+     - Display the user’s token reward status. For simplicity, just show a counter of how many tokens the user has earned in this session, or the current balance of their RWD tokens.
+     - Provide a way for the user to input their wallet address (so the back-end knows where to send tokens). This could be a one-time input field (e.g., “Your Wallet Address”) that the user fills in when they load the app. The front-end should include this address in the request to the back-end when asking a question.
+   - Use basic HTML, CSS, and JavaScript. The design can be very simple (not much CSS needed, but make it clear where the chat and token info are).
+   - When the user submits a question:
+     - Use JavaScript `fetch()` or AJAX to POST the question (and the user’s address) to the back-end `/ask` endpoint.
+     - Await the response, then display the answer on the page.
+     - Also update the token count display (the back-end can return the updated balance or the front-end can just increment a counter assuming 1 token per question).
+   - Optionally, after each answer, show a small confirmation like “You earned 1 RWD token!” to make it clear a reward was given.
+
+5. **Technology Stack & Project Structure:**  
+   - Use **Node.js** with Express for the back-end (including integration with Ethereum via ethers.js), **OR** Python Flask for back-end with web3.py – whichever is more straightforward. (Node/Express with ethers.js is a common choice for web and Ethereum.) Ensure the project has clear instructions to install dependencies (like OpenAI SDK, ethers, etc.).
+   - The smart contract should be in a separate file (Solidity `.sol` file). If using Node, you can provide a simple script or Hardhat config to deploy it. If not deploying via code, just include the compiled ABI and mention the deployed address.
+   - Organize the code clearly:
+     - `frontend/` directory (or just an `index.html` if very simple).
+     - `backend/` directory for server code.
+     - `contracts/` directory for the Solidity code.
+     - A README file with instructions to run the server and deploy the contract (if needed).
+
+6. **Instructions & Notes:**  
+   - Provide a README or comments on how to run the MVP:
+     - E.g., “Deploy the Solidity contract on Goerli (or run a local blockchain) and update the back-end config with the contract address and deployer private key. Then run `npm install` and `npm start` to launch the server. Open `frontend/index.html` in a browser to use the app.” Adjust instructions if using Python.
+   - Emphasize that this is a prototype. Security aspects (like securing the private key, verifying user identity, handling large-scale use) are *not* addressed, as the focus is basic functionality.
+   - We assume moderate familiarity with blockchain setup (having a MetaMask or testnet account to use for testing the reward). If possible, include in the README how to obtain testnet ETH and the initial token supply for testing.
+
+**Deliverables:**  
+Produce the code for the following:
+- Solidity contract for the ERC-20 token (RewardToken.sol).
+- Back-end server code (JavaScript/Node or Python) fulfilling the above logic.
+- Front-end code (HTML/JS and optional CSS) for the web interface.
+- A brief README with setup instructions.
+
+Make sure the code is commented and organized for readability. Test the flows (AI response retrieval and token transfer) with dummy data or actual API calls if possible, and adjust any issues.
+
+End of Prompt.
