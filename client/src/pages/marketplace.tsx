@@ -139,10 +139,10 @@ export default function MarketplacePage() {
 
         <Tabs defaultValue="marketplace" className="w-full">
           <TabsList className="grid w-full grid-cols-4 glass-effect border-primary/20">
-            <TabsTrigger value="marketplace" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Marketplace</TabsTrigger>
-            <TabsTrigger value="upload" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Upload Model</TabsTrigger>
-            <TabsTrigger value="train" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Training Hub</TabsTrigger>
-            <TabsTrigger value="rewards" className="data-[state=active]:gradient-bg data-[state=active]:text-white">My Rewards</TabsTrigger>
+            <TabsTrigger value="marketplace" className="bg-[#121212c6] data-[state=active]:gradient-bg data-[state=active]:text-white">Marketplace</TabsTrigger>
+            <TabsTrigger value="upload" className="bg-[#121212c6] data-[state=active]:gradient-bg data-[state=active]:text-white">Upload Model</TabsTrigger>
+            <TabsTrigger value="train" className="bg-[#121212c6] data-[state=active]:gradient-bg data-[state=active]:text-white">Training Hub</TabsTrigger>
+            <TabsTrigger value="rewards" className="bg-[#121212c6] data-[state=active]:gradient-bg data-[state=active]:text-white">My Rewards</TabsTrigger>
           </TabsList>
 
           <TabsContent value="marketplace" className="bg-card border rounded-lg p-6 mt-6 space-y-6">
