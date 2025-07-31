@@ -1,0 +1,225 @@
+import { useState, useRef, useEffect } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Bot, User, Send, MessageSquare, Coins } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+interface Message {
+  id: string;
+  content: string;
+  role: "user" | "assistant";
+  createdAt: Date;
+}
+
+interface Reward {
+  id: string;
+  messageId: string | null;
+  amount: string;
+  status: string;
+  transactionHash?: string | null;
+  createdAt: Date;
+}
+
+interface ChatInterfaceProps {
+  walletAddress: string;
+}
+
+export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
+  const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  // Fetch chat history
+  const { data: chatData } = useQuery<{messages: Message[], rewards: Reward[]}>({
+    queryKey: ["/api/chat", walletAddress],
+    enabled: !!walletAddress,
+  });
+
+  const messages: Message[] = chatData?.messages || [];
+  const rewards: Reward[] = chatData?.rewards || [];
+
+  // Send message mutation
+  const sendMessageMutation = useMutation({
+    mutationFn: async (data: { message: string; walletAddress: string }) => {
+      const response = await apiRequest("POST", "/api/ask", data);
+      return await response.json();
+    },
+    onSuccess: (data) => {
+      // Refresh chat history and balance
+      queryClient.invalidateQueries({ queryKey: ["/api/chat", walletAddress] });
+      queryClient.invalidateQueries({ queryKey: ["/api/balance", walletAddress] });
+      queryClient.invalidateQueries({ queryKey: ["/api/rewards", walletAddress] });
+      
+      // Show reward notification
+      toast({
+        title: "Reward Earned!",
+        description: `+${data.reward.amount} RWD Token earned for your question!`,
+        duration: 3000,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send message",
+        variant: "destructive",
+      });
+    },
+    onSettled: () => {
+      setIsLoading(false);
+    },
+  });
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!message.trim()) return;
+    if (!walletAddress) {
+      toast({
+        title: "Wallet Required",
+        description: "Please enter your wallet address first",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    sendMessageMutation.mutate({ message: message.trim(), walletAddress });
+    setMessage("");
+  };
+
+  // Auto scroll to bottom
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const formatTimestamp = (date: Date | string) => {
+    const d = new Date(date);
+    const now = new Date();
+    const diffMs = now.getTime() - d.getTime();
+    const diffMins = Math.floor(diffMs / 60000);
+    
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins} minutes ago`;
+    if (diffMins < 1440) return `${Math.floor(diffMins / 60)} hours ago`;
+    return d.toLocaleDateString();
+  };
+
+  return (
+    <Card className="h-[600px] flex flex-col">
+      {/* Header */}
+      <div className="px-6 py-4 border-b border-border">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-foreground">AI Assistant</h2>
+          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+            <MessageSquare size={16} />
+            <span>{messages.length} messages</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Messages */}
+      <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        {messages.length === 0 && (
+          <div className="text-center py-8">
+            <Bot className="mx-auto mb-4 text-muted-foreground" size={48} />
+            <h3 className="text-lg font-medium text-foreground mb-2">Welcome to AI Reward Chat!</h3>
+            <p className="text-muted-foreground">Ask me anything and earn RWD tokens for each question.</p>
+          </div>
+        )}
+
+        {messages.map((msg, index) => {
+          const reward = rewards.find(r => r.messageId === msg.id);
+          const isAi = msg.role === "assistant";
+          
+          return (
+            <div key={msg.id} className={`flex items-start space-x-3 ${isAi ? "" : "justify-end"}`}>
+              {isAi && (
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+                  <Bot className="text-primary-foreground" size={12} />
+                </div>
+              )}
+              
+              <div className={`flex-1 max-w-lg ${isAi ? "" : "text-right"}`}>
+                <div className={`p-4 rounded-lg ${
+                  isAi 
+                    ? "bg-muted" 
+                    : "bg-primary text-primary-foreground ml-auto"
+                }`}>
+                  <p className="whitespace-pre-wrap">{msg.content}</p>
+                </div>
+                
+                {/* Reward notification for AI messages */}
+                {isAi && reward && (
+                  <div className="mt-3 inline-flex items-center space-x-2 bg-secondary/10 text-secondary px-3 py-2 rounded-lg border border-secondary/20">
+                    <Coins size={14} />
+                    <span className="text-sm font-medium">+{reward.amount} RWD Token Earned!</span>
+                  </div>
+                )}
+                
+                <div className={`flex items-center mt-2 text-xs text-muted-foreground ${
+                  isAi ? "" : "justify-end"
+                }`}>
+                  <span>{isAi ? "AI Assistant" : "You"}</span>
+                  <span className="mx-2">•</span>
+                  <span>{formatTimestamp(msg.createdAt)}</span>
+                </div>
+              </div>
+              
+              {!isAi && (
+                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                  <User className="text-primary-foreground" size={12} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+        
+        {isLoading && (
+          <div className="flex items-start space-x-3">
+            <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
+              <Bot className="text-primary-foreground animate-pulse" size={12} />
+            </div>
+            <div className="flex-1">
+              <div className="bg-muted rounded-lg p-4 max-w-lg">
+                <div className="flex space-x-2">
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: "0.1s" }}></div>
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input */}
+      <div className="border-t border-border p-4">
+        <form onSubmit={handleSendMessage} className="flex space-x-3">
+          <Input
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Ask me anything to earn RWD tokens..."
+            disabled={isLoading || !walletAddress}
+            className="flex-1"
+          />
+          <Button 
+            type="submit" 
+            disabled={isLoading || !message.trim() || !walletAddress}
+            className="px-6"
+          >
+            <span className="mr-2">Send</span>
+            <Send size={16} />
+          </Button>
+        </form>
+      </div>
+    </Card>
+  );
+}
