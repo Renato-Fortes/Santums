@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { getChatbotResponse } from "./services/openai";
 import { blockchainService } from "./services/blockchain";
+import { decentralizedAI } from "./services/decentralized-ai";
+import { ipfsStorage } from "./services/ipfs";
 import { insertChatSessionSchema, insertMessageSchema, insertRewardSchema } from "@shared/schema";
 import { z } from "zod";
 
@@ -13,10 +15,35 @@ const askRequestSchema = z.object({
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Health check endpoint
+  // Health check endpoint with decentralization status
   app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", timestamp: new Date().toISOString() });
+    const aiStatus = decentralizedAI.getServiceStatus();
+    const blockchainConfigured = blockchainService.isBlockchainConfigured();
+    const ipfsConfigured = ipfsStorage.isDecentralizedStorageAvailable();
+    
+    res.json({ 
+      status: "ok", 
+      timestamp: new Date().toISOString(),
+      decentralization: {
+        ai: aiStatus,
+        blockchain: blockchainConfigured,
+        storage: ipfsConfigured,
+        level: calculateDecentralizationLevel(aiStatus, blockchainConfigured, ipfsConfigured)
+      }
+    });
   });
+
+  function calculateDecentralizationLevel(aiStatus: any, blockchain: boolean, storage: boolean): string {
+    let score = 0;
+    if (aiStatus.preferredMode === 'decentralized') score++;
+    if (blockchain) score++;
+    if (storage) score++;
+    
+    if (score === 3) return 'Fully Decentralized';
+    if (score === 2) return 'Mostly Decentralized';
+    if (score === 1) return 'Partially Decentralized';
+    return 'Centralized';
+  }
 
   // Main chat endpoint
   app.post("/api/ask", async (req, res) => {
@@ -38,8 +65,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         role: "user"
       });
       
-      // Get AI response
-      const aiResponse = await getChatbotResponse(message);
+      // Get AI response (decentralized when possible)
+      const aiResult = await decentralizedAI.getChatResponse(message);
+      const aiResponse = aiResult.content;
       
       // Store AI message
       const aiMessage = await storage.createMessage({
@@ -69,6 +97,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       
       console.log(`A: ${aiResponse}, 1 RWD reward initiated for ${walletAddress}`);
+      console.log(`AI Model: ${aiResult.model} (${aiResult.isDecentralized ? 'Decentralized' : 'Centralized'})`);
       
       res.json({
         response: aiResponse,

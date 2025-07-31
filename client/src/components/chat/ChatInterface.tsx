@@ -128,8 +128,8 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
         {messages.length === 0 && (
           <div className="text-center py-8">
             <Bot className="mx-auto mb-4 text-muted-foreground" size={48} />
-            <h3 className="text-lg font-medium text-foreground mb-2">Welcome to AI Reward Chat!</h3>
-            <p className="text-muted-foreground">Ask me anything and earn RWD tokens for each question.</p>
+            <h3 className="text-lg font-medium text-foreground mb-2">Welcome to Santums!</h3>
+            <p className="text-muted-foreground">Ask me anything and earn RWD tokens. Built on decentralized infrastructure.</p>
           </div>
         )}
 
@@ -206,7 +206,7 @@ export default function ChatInterface({ walletAddress }: ChatInterfaceProps) {
           <Input
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Ask me anything to earn RWD tokens..."
+            placeholder="Ask me anything on Santums to earn RWD tokens..."
             disabled={isLoading || !walletAddress}
             className="flex-1"
           />

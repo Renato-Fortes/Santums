@@ -1,8 +1,8 @@
-# AI Chatbot with Token Reward System
+# Santums - Decentralized AI Chat Platform
 
 ## Overview
 
-This is a decentralized AI chatbot application that rewards users with ERC-20 tokens (RWD) for each interaction. The system combines AI-powered conversations with blockchain-based token rewards, creating an incentivized chat experience where users earn cryptocurrency tokens for asking questions.
+Santums is a decentralized AI chatbot application that rewards users with ERC-20 tokens (RWD) for each interaction. Built to run on edge infrastructure and decentralized storage networks, moving away from traditional big tech data centers. The system combines AI-powered conversations with blockchain-based token rewards, creating an incentivized chat experience where users earn cryptocurrency tokens for asking questions.
 
 ## User Preferences
 
@@ -27,18 +27,21 @@ The application follows a modern full-stack architecture with three main tiers:
 - **Storage**: In-memory storage with interface for future database migration
 - **External Services**: Integration with OpenAI API and Ethereum blockchain
 
-### Database Architecture
-- **ORM**: Drizzle ORM with PostgreSQL dialect
-- **Provider**: Neon Database (serverless PostgreSQL)
-- **Schema**: Structured tables for users, chat sessions, messages, and rewards
-- **Migration**: Drizzle Kit for schema management
+### Storage Architecture
+- **Current**: In-memory storage with interface for database migration
+- **Decentralized**: IPFS integration for chat history and session data
+- **Future**: Blockchain storage (Arweave, Filecoin) for permanent data
+- **Hybrid**: Supports both centralized and decentralized storage modes
+- **Migration**: Ready for full IPFS deployment when configured
 
 ## Key Components
 
 ### AI Service Integration
-- **Provider**: OpenAI GPT-4o model for conversational AI
-- **Implementation**: OpenAI SDK with error handling and response validation
+- **Primary**: Decentralized AI service with local model support (Ollama + Llama2)
+- **Fallback**: OpenAI GPT-4o model for conversational AI
+- **Implementation**: Hybrid approach - local AI when available, OpenAI as backup
 - **Configuration**: System prompts to encourage engagement and token earning
+- **Decentralization**: Automatic detection of local AI models for edge computing
 
 ### Blockchain Integration
 - **Network**: Ethereum testnet (Goerli) for development
@@ -61,25 +64,38 @@ The application follows a modern full-stack architecture with three main tiers:
 
 1. **User Interaction**: User enters wallet address and submits a question
 2. **Session Management**: System creates or retrieves existing chat session
-3. **AI Processing**: Question sent to OpenAI API for response generation
-4. **Message Storage**: Both user question and AI response stored in database
+3. **AI Processing**: Question processed by local AI model or fallback to OpenAI API
+4. **Message Storage**: Both user question and AI response stored (IPFS when configured)
 5. **Reward Processing**: Blockchain transaction initiated to send RWD tokens
 6. **Status Updates**: Transaction status tracked and displayed to user
 7. **Balance Updates**: User's token balance refreshed in real-time
+8. **Decentralization Monitoring**: System reports current decentralization level
 
 ## External Dependencies
 
-### Required Services
-- **OpenAI API**: GPT-4o model access for AI responses
+### Required Services (Centralized Mode)
+- **OpenAI API**: GPT-4o model access for AI responses (fallback)
 - **Ethereum RPC**: Blockchain network connectivity (Infura/Alchemy)
-- **Neon Database**: PostgreSQL database hosting
+
+### Decentralized Alternatives
+- **Local AI**: Ollama + Llama2 for edge AI processing
+- **IPFS**: Decentralized storage for chat data
+- **Edge Computing**: Raspberry Pi clusters for distributed processing
 
 ### Environment Variables
-- `OPENAI_API_KEY`: OpenAI API authentication
-- `DATABASE_URL`: PostgreSQL connection string
+
+#### Core (Required)
+- `OPENAI_API_KEY`: OpenAI API authentication (fallback AI)
+
+#### Blockchain (Optional - Mock Mode Available)
 - `RPC_URL`: Ethereum network RPC endpoint
 - `PRIVATE_KEY`: Deployer wallet private key for token transfers
 - `TOKEN_ADDRESS`: ERC-20 token contract address
+
+#### Decentralization (Optional)
+- `IPFS_ENDPOINT`: IPFS node endpoint for decentralized storage
+- `IPFS_PROJECT_ID`: Infura IPFS project ID (optional)
+- `IPFS_PROJECT_SECRET`: Infura IPFS project secret (optional)
 
 ### Smart Contract Requirements
 - ERC-20 token contract deployed on testnet
@@ -106,4 +122,21 @@ The application follows a modern full-stack architecture with three main tiers:
 - **Rate Limiting**: Can be implemented for API protection
 - **Load Balancing**: Express server can be horizontally scaled
 
-The architecture prioritizes developer experience with TypeScript throughout, modern tooling, and a clear separation of concerns between frontend, backend, and blockchain components.
+The architecture prioritizes decentralization while maintaining developer experience with TypeScript throughout, modern tooling, and a clear separation of concerns between frontend, backend, blockchain, and decentralized infrastructure components.
+
+## Decentralization Status
+
+### Current Implementation
+- ✅ **Blockchain**: ERC-20 tokens on Ethereum (decentralized)
+- ✅ **Smart Contracts**: Deployed on decentralized network
+- ⚠️ **AI Processing**: Hybrid (local AI + OpenAI fallback)
+- ⚠️ **Data Storage**: In-memory (centralized) with IPFS integration ready
+- ✅ **Frontend**: Deployable on IPFS
+
+### Next Steps for Full Decentralization
+1. Configure IPFS for chat storage
+2. Install Ollama for local AI processing
+3. Deploy to edge computing infrastructure
+4. Implement peer-to-peer architecture
+
+See `docs/DECENTRALIZATION_ROADMAP.md` for detailed implementation plan.

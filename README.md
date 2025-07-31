@@ -1,6 +1,25 @@
-# AI Chatbot with Token Reward System
+# Santums - Decentralized AI Chat Platform
 
-A decentralized AI chatbot application that rewards users with ERC-20 tokens (RWD) for each interaction. Built with React, Node.js, Express, OpenAI API, and Ethereum smart contracts.
+Santums is a decentralized AI chatbot that rewards users with blockchain tokens for every interaction. Built to run on edge infrastructure and decentralized storage networks, moving away from traditional big tech data centers.
+
+## Decentralization Status
+
+### ✅ Currently Decentralized
+- **Token Rewards**: ERC-20 tokens on Ethereum blockchain
+- **Smart Contracts**: Deployed on decentralized Ethereum network
+- **Frontend**: Can be deployed on IPFS or decentralized hosting
+
+### 🔄 Partially Decentralized
+- **AI Processing**: Currently uses OpenAI API (centralized) but can be replaced with:
+  - Local AI models (Llama, Mistral)
+  - Decentralized AI networks (Bittensor, Gensyn)
+  - Edge computing clusters
+
+### ⚠️ Needs Decentralization
+- **Data Storage**: Currently in-memory, needs migration to:
+  - IPFS for chat history
+  - Blockchain storage (Arweave, Filecoin)
+  - Edge device clusters
 
 ## Features
 

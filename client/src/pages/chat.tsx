@@ -20,8 +20,8 @@ export default function ChatPage() {
                 <Bot className="text-primary-foreground" size={20} />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-foreground">AI Reward Chat</h1>
-                <p className="text-sm text-muted-foreground">Earn RWD tokens for every question</p>
+                <h1 className="text-xl font-bold text-foreground">Santums</h1>
+                <p className="text-sm text-muted-foreground">Decentralized AI chat with token rewards</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
