@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Bot, User, Send, MessageSquare, Coins } from "lucide-react";
+import { Bot, User, Send, MessageSquare, Coins, Brain, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface Message {
