@@ -153,11 +153,11 @@ class FederatedLearningService {
       if (task.deadline < new Date()) continue;
 
       // Check if device meets requirements
-      const currentParticipants = this.pendingUpdates.get(taskId)?.length || 0;
+      const currentParticipants = this.pendingUpdates.get(task.id)?.length || 0;
       if (currentParticipants >= task.requiredDevices) continue;
 
       // Check if device already participating
-      const alreadyParticipating = this.pendingUpdates.get(taskId)?.some(
+      const alreadyParticipating = this.pendingUpdates.get(task.id)?.some(
         update => update.deviceId === deviceId
       );
       if (alreadyParticipating) continue;
