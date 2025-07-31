@@ -7,6 +7,7 @@ import { decentralizedAI } from "./services/decentralized-ai";
 import { ipfsStorage } from "./services/ipfs";
 import { insertChatSessionSchema, insertMessageSchema, insertRewardSchema } from "@shared/schema";
 import { z } from "zod";
+import marketplaceRoutes from "./routes/marketplace";
 
 const askRequestSchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
@@ -14,6 +15,9 @@ const askRequestSchema = z.object({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // Register marketplace routes
+  app.use("/api", marketplaceRoutes);
   
   // Health check endpoint with decentralization status
   app.get("/api/health", (req, res) => {

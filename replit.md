@@ -28,11 +28,11 @@ The application follows a modern full-stack architecture with three main tiers:
 - **External Services**: Integration with OpenAI API and Ethereum blockchain
 
 ### Storage Architecture
-- **Current**: In-memory storage with interface for database migration
-- **Decentralized**: IPFS integration for chat history and session data
-- **Future**: Blockchain storage (Arweave, Filecoin) for permanent data
-- **Hybrid**: Supports both centralized and decentralized storage modes
-- **Migration**: Ready for full IPFS deployment when configured
+- **Current**: PostgreSQL database with full marketplace schema
+- **Decentralized**: IPFS integration for AI models, training data, and metadata
+- **Database**: Complete schema for users, AI models, training contributions, transactions
+- **Hybrid**: Database for structured data, IPFS for files and decentralized storage
+- **Migration**: Successfully migrated from in-memory to persistent database storage
 
 ## Key Components
 
