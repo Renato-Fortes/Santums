@@ -44,25 +44,25 @@ export default function MarketplacePage() {
   };
 
   const ModelCard = ({ model }: { model: any }) => (
-    <Card className="hover:shadow-lg transition-shadow">
-      <CardHeader>
+    <Card className="hover:shadow-lg transition-all hover:scale-105 cyber-border glow-effect group">
+      <CardHeader className="holographic-bg">
         <div className="flex justify-between items-start">
           <div>
-            <CardTitle className="text-lg">{model.name}</CardTitle>
+            <CardTitle className="text-lg group-hover:text-primary transition-colors">{model.name}</CardTitle>
             <p className="text-sm text-muted-foreground">{model.description}</p>
           </div>
-          <Badge variant="secondary">{model.category}</Badge>
+          <Badge variant="secondary" className="border-primary/50 text-primary">{model.category}</Badge>
         </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
           <div className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-1">
-              <Download className="w-4 h-4" />
-              {model.downloadCount} downloads
+              <Download className="w-4 h-4 text-primary" />
+              <span className="text-primary font-semibold">{model.downloadCount}</span> downloads
             </span>
             <span className="flex items-center gap-1">
-              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              <Star className="w-4 h-4 fill-accent text-accent" />
               {model.rating}/5
             </span>
           </div>
@@ -73,13 +73,13 @@ export default function MarketplacePage() {
           
           <div className="flex gap-2">
             <Link href={`/chat?model=${model.id}`}>
-              <Button size="sm" variant="outline" className="flex-1">
+              <Button size="sm" variant="outline" className="flex-1 border-primary/50 hover:bg-primary/10 hover:text-primary transition-all glow-effect">
                 <Brain className="w-4 h-4 mr-1" />
                 Use Model
               </Button>
             </Link>
             <Link href="/contribute">
-              <Button size="sm" className="flex-1">
+              <Button size="sm" className="flex-1 gradient-bg border-0 text-white hover:opacity-90 transition-all">
                 <Zap className="w-4 h-4 mr-1" />
                 Train & Earn
               </Button>
@@ -95,26 +95,31 @@ export default function MarketplacePage() {
       <Navbar />
       <div className="container mx-auto p-6">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground mb-2">
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl font-bold text-foreground mb-2 neon-text">
             Santums AI Marketplace
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-lg">
             Upload, train, and improve AI models. Earn tokens for every contribution.
           </p>
+          <div className="mt-4 flex justify-center">
+            <Badge variant="outline" className="text-sm border-accent/50 text-accent pulse-animation">
+              🚀 Next-Generation Decentralized AI
+            </Badge>
+          </div>
         </div>
 
         {/* Wallet Connection */}
-        <Card className="mb-6">
-          <CardContent className="p-4">
+        <Card className="mb-6 cyber-border glow-effect">
+          <CardContent className="p-4 holographic-bg">
             <div className="flex gap-3 items-center">
               <Input
                 placeholder="Enter your wallet address (0x...)"
                 value={walletAddress}
                 onChange={(e) => setWalletAddress(e.target.value)}
-                className="flex-1"
+                className="flex-1 border-primary/30 focus:border-primary glow-effect"
               />
-              <Button onClick={handleWalletConnect}>
+              <Button onClick={handleWalletConnect} className="gradient-bg border-0 text-white hover:opacity-90 transition-all">
                 Connect Wallet
               </Button>
             </div>
@@ -123,11 +128,11 @@ export default function MarketplacePage() {
 
         {/* Main Content */}
         <Tabs defaultValue="marketplace" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="marketplace">Marketplace</TabsTrigger>
-            <TabsTrigger value="upload">Upload Model</TabsTrigger>
-            <TabsTrigger value="train">Training Hub</TabsTrigger>
-            <TabsTrigger value="rewards">My Rewards</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-4 glass-effect border-primary/20">
+            <TabsTrigger value="marketplace" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Marketplace</TabsTrigger>
+            <TabsTrigger value="upload" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Upload Model</TabsTrigger>
+            <TabsTrigger value="train" className="data-[state=active]:gradient-bg data-[state=active]:text-white">Training Hub</TabsTrigger>
+            <TabsTrigger value="rewards" className="data-[state=active]:gradient-bg data-[state=active]:text-white">My Rewards</TabsTrigger>
           </TabsList>
 
           <TabsContent value="marketplace" className="space-y-6">

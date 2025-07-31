@@ -142,13 +142,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
   };
 
   return (
-    <Card className="h-[600px] flex flex-col">
+    <Card className="h-[600px] flex flex-col cyber-border glow-effect">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-border">
+      <div className="px-6 py-4 border-b border-border holographic-bg">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-semibold text-foreground">AI Assistant</h2>
-          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-            <MessageSquare size={16} />
+          <h2 className="text-lg font-semibold text-foreground neon-text">AI Assistant</h2>
+          <div className="flex items-center space-x-2 text-sm text-primary">
+            <MessageSquare size={16} className="pulse-animation" />
             <span>{messages.length} messages</span>
           </div>
         </div>
@@ -156,13 +156,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
         {/* Model Selection */}
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <Brain className="h-4 w-4 text-primary" />
+            <Brain className="h-4 w-4 text-primary pulse-animation" />
             <span className="text-sm font-medium">Model:</span>
             <div className="min-w-[200px]">
               <select 
                 value={currentModel} 
                 onChange={(e) => setCurrentModel(e.target.value)}
-                className="text-sm bg-background border border-border rounded px-2 py-1"
+                className="text-sm bg-background border border-primary/30 rounded px-2 py-1 glow-effect hover:border-primary transition-all"
               >
                 {availableModels.map((model) => (
                   <option key={model.id} value={model.id}>
@@ -174,13 +174,13 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
           </div>
           
           <div className="flex items-center space-x-1 text-xs">
-            <Coins className="h-3 w-3 text-yellow-500" />
-            <span className="text-muted-foreground">{getSelectedModel().tokens}</span>
+            <Coins className="h-3 w-3 text-accent pulse-animation" />
+            <span className="text-primary font-semibold">{getSelectedModel().tokens}</span>
           </div>
         </div>
         
         {selectedModelId && (
-          <div className="mt-2 p-2 bg-blue-50 dark:bg-blue-950/20 rounded text-xs text-blue-800 dark:text-blue-200">
+          <div className="mt-2 p-2 bg-primary/10 border border-primary/20 rounded text-xs text-primary glow-effect">
             Using {getSelectedModel().name} - {getSelectedModel().description}
           </div>
         )}
@@ -213,16 +213,16 @@ export default function ChatInterface({ walletAddress, selectedModelId }: ChatIn
           return (
             <div key={msg.id} className={`flex items-start space-x-3 ${isAi ? "" : "justify-end"}`}>
               {isAi && (
-                <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center flex-shrink-0">
-                  <Bot className="text-primary-foreground" size={12} />
+                <div className="w-8 h-8 gradient-bg rounded-full flex items-center justify-center flex-shrink-0 glow-effect">
+                  <Bot className="text-white" size={12} />
                 </div>
               )}
               
               <div className={`flex-1 max-w-lg ${isAi ? "" : "text-right"}`}>
                 <div className={`p-4 rounded-lg ${
                   isAi 
-                    ? "bg-muted" 
-                    : "bg-primary text-primary-foreground ml-auto"
+                    ? "bg-muted glass-effect border border-primary/10" 
+                    : "gradient-bg text-white ml-auto glow-effect"
                 }`}>
                   <p className="whitespace-pre-wrap">{msg.content}</p>
                 </div>

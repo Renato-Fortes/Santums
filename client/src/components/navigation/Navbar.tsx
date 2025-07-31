@@ -13,16 +13,16 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 glass-effect">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo and Brand */}
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-              <Shield className="text-primary-foreground" size={16} />
+          <div className="flex items-center space-x-3 group">
+            <div className="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center glow-effect transition-all group-hover:scale-110">
+              <Shield className="text-white" size={16} />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-foreground">Santums</h1>
+              <h1 className="text-lg font-bold text-foreground neon-text">Santums</h1>
               <p className="text-xs text-muted-foreground">Decentralized AI Marketplace</p>
             </div>
           </div>
@@ -38,7 +38,9 @@ export default function Navbar() {
                   <Button
                     variant={isActive ? "default" : "ghost"}
                     size="sm"
-                    className="flex items-center gap-2"
+                    className={`flex items-center gap-2 transition-all ${
+                      isActive ? 'gradient-bg border-0 text-white' : 'hover:bg-primary/10 hover:text-primary'
+                    }`}
                   >
                     <Icon className="w-4 h-4" />
                     {item.label}
@@ -48,15 +50,15 @@ export default function Navbar() {
             })}
 
             {/* Decentralization Status */}
-            <Badge variant="outline" className="flex items-center gap-1">
-              <div className="w-2 h-2 bg-yellow-500 rounded-full animate-pulse" />
+            <Badge variant="outline" className="flex items-center gap-1 border-accent/50 text-accent pulse-animation">
+              <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
               Partially Decentralized
             </Badge>
 
             {/* Token Balance */}
-            <div className="flex items-center gap-2 px-3 py-1 bg-secondary/10 rounded-full">
-              <Coins className="w-4 h-4 text-secondary" />
-              <span className="text-sm font-medium">0 RWD</span>
+            <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20 glow-effect">
+              <Coins className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium text-primary">0 RWD</span>
             </div>
           </div>
         </div>
