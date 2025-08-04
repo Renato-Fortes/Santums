@@ -76,4 +76,8 @@ uploads/
 
 # Temporary files
 tmp/
-temp/
+temp/.env
+.env.*
+node_modules/
+.DS_Store
+
